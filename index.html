@@ -294,6 +294,19 @@
       footer { margin-top: 40px; padding: 22px 0 30px; border-top: 1px solid var(--line); text-align: center; }
       footer p { margin: 0 0 6px; font-size: .78rem; color: var(--ink-faint); line-height: 1.7; }
       footer p:last-child { margin-bottom: 0; }
+      /* visitor counter: a small quiet line in the footer. It stays
+         hidden until the counter service answers with a real number,
+         so the page never shows a placeholder count. */
+      .visit-counter {
+        display: none; align-items: center; justify-content: center; gap: 7px;
+        margin: 0 auto 12px; width: fit-content;
+        padding: 5px 14px; border: 1px solid var(--line); border-radius: 999px;
+        background: var(--surface);
+        font-size: .8rem; color: var(--ink-soft); letter-spacing: .06em; line-height: 1.6;
+      }
+      .visit-counter.show { display: inline-flex; }
+      .visit-counter .moon { color: var(--moon); font-size: .9rem; line-height: 1; }
+      .visit-counter b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
       @media (max-width: 420px) {
         h1 { font-size: 1.7rem; }
@@ -480,6 +493,7 @@
       </div>
 
       <footer>
+        <p class="visit-counter" id="visitCounter" aria-live="polite"><span class="moon" aria-hidden="true">☾</span><span>訪れてくれた方 <b id="visitCount">…</b> 人</span></p>
         <p>このページのイラストはAIで描いたものを含みます。瑠奈の投稿にもAI生成コンテンツが含まれます。</p>
         <p>© ルナワークス</p>
       </footer>
@@ -632,6 +646,24 @@
           cat.addEventListener("keydown", function (e) {
             if (e.key === "Enter" || e.key === " ") { e.preventDefault(); startle(); }
           });
+        }
+
+        /* visitor counter: one hit per page open, counted by the Abacus
+           counter service. The number shown is the real count returned
+           by the service; if it cannot be reached, the counter line
+           simply stays hidden — no guessed number is ever displayed. */
+        var counterBox = document.getElementById("visitCounter");
+        var counterNum = document.getElementById("visitCount");
+        if (counterBox && counterNum && window.fetch) {
+          fetch("https://abacus.jasoncameron.dev/hit/tsukiyonoluna-links/visits", { mode: "cors" })
+            .then(function (res) { return res.ok ? res.json() : null; })
+            .then(function (data) {
+              if (data && typeof data.value === "number") {
+                counterNum.textContent = data.value.toLocaleString("ja-JP");
+                counterBox.classList.add("show");
+              }
+            })
+            .catch(function () { /* unreachable: leave the counter hidden */ });
         }
       })();
     </script>
