@@ -107,11 +107,10 @@
         font-size: 1.02rem; color: #1c2f16; letter-spacing: .08em; text-align: right;
         text-shadow: 0 1px 12px rgba(253, 252, 245, .95), 0 0 26px rgba(253, 252, 245, .85), 0 0 6px rgba(253, 252, 245, .9);
       }
-      .greeting { margin: 22px 0 0; font-size: .85rem; color: var(--ink-faint); letter-spacing: .14em; }
-      /* the visitor line under the greeting: hidden until the counter
+      /* the visitor line: hidden until the counter
          service answers with real numbers, so no placeholder count is
          ever shown */
-      .visitor-line { display: none; margin: 8px auto 0; font-size: .92rem; color: var(--ink-soft); letter-spacing: .05em; }
+      .visitor-line { display: none; margin: 22px auto 0; font-size: .92rem; color: var(--ink-soft); letter-spacing: .05em; }
       .visitor-line.show { display: block; }
       .visitor-line b { font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
       .intro { margin: 18px auto 0; max-width: 31em; font-size: .94rem; color: var(--ink-soft); text-align: left; }
@@ -350,7 +349,6 @@
           <h1 class="mincho hero-name"><span class="ruby">ツキヨノ　ルナ</span>月夜野　瑠奈</h1>
           <p class="mincho hero-tagline">ゆっくり夜と、猫ぐらし。</p>
         </div>
-        <p class="greeting" id="greeting">こんばんは</p>
         <p class="visitor-line" id="visitorLine"><span id="visitorGreeting">こんばんは🌙</span>あなたは、<b id="visitTotal">…</b>人目／本日<b id="visitToday">…</b>人目のお客様です⭐</p>
         <div class="intro">
           <p>夜の静かな時間が好きです。温かい飲みものと読みかけの本、それとサバトラの猫・ルナと過ごす何でもない夜を、動画と文章で少しずつ残しています。</p>
@@ -532,10 +530,7 @@
         if (h >= 5 && h < 11) g = "おはようございます";
         else if (h >= 11 && h < 17) g = "こんにちは";
         else if (h >= 1 && h < 5) g = "夜更かしですね";
-        document.getElementById("greeting").textContent = g;
-        /* the visitor line under the greeting opens with the same
-           time-of-day greeting, so the two lines never disagree
-           (e.g. こんにちは above and こんばんは below at noon) */
+        /* the visitor line opens with the time-of-day greeting */
         var vg = document.getElementById("visitorGreeting");
         if (vg) vg.textContent = g + "🌙";
 
