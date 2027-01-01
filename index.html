@@ -282,6 +282,14 @@
       .row .tx b { display: block; font-weight: 700; font-size: .98rem; }
       .row .tx span { display: block; font-size: .8rem; color: var(--ink-faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .row .go { flex: 0 0 auto; color: var(--ink-faint); font-size: 1rem; }
+      /* a product card in the row pattern: the item's own picture in a
+         small rounded frame instead of an icon disc */
+      .row .thumb {
+        flex: 0 0 auto; width: 46px; height: 46px; border-radius: 14px;
+        background: var(--surface-2); display: grid; place-items: center; overflow: hidden;
+      }
+      .row .thumb img { display: block; width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+      .paths .product-card { margin: 0 0 12px; text-align: left; }
 
       /* ---------- essays ---------- */
       .essays { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
@@ -369,7 +377,7 @@
           <a class="hotspot" style="left:38%;top:47%;width:14.1%;height:18.5%" href="https://link.amazon/B0gte2iTG" target="_blank" rel="noopener" aria-label="夜のコーヒーの商品ページへ"><img class="cutout" src="picture/coffee.webp" alt="" aria-hidden="true" /><span class="tag">夜のコーヒー</span></a>
           <a class="hotspot" style="left:50.1%;top:59%;width:8%;height:13.1%" href="https://link.amazon/B0irp1TV6" target="_blank" rel="noopener" aria-label="温かいスープの商品ページへ"><img class="cutout" src="picture/soup.webp" alt="" aria-hidden="true" /><span class="tag">温かいスープ</span></a>
           <a class="hotspot" style="left:73.1%;top:46.4%;width:11.7%;height:19.7%;z-index:10" href="https://link.amazon/B09S8vWly" target="_blank" rel="noopener" aria-label="あきたこまちの商品ページへ"><img class="cutout" src="picture/rice.webp" alt="" aria-hidden="true" /><span class="tag">あきたこまち</span></a>
-          <a class="hotspot" style="left:75.7%;top:66.1%;width:24.7%;height:29.8%;z-index:50" href="https://link.amazon/B01r1CWR7" target="_blank" rel="noopener" aria-label="タオルの商品ページへ"><img class="cutout" src="picture/towel.webp" alt="" aria-hidden="true" /><span class="tag">タオル</span></a>
+          <a class="hotspot" style="left:75.7%;top:66.1%;width:24.7%;height:29.8%;z-index:50" href="https://www.amazon.co.jp/dp/B08JKFH23G?tag=moonback0a-22" target="_blank" rel="noopener" aria-label="Lumimi バスタオルの商品ページへ"><img class="cutout" src="picture/towel.webp" alt="" aria-hidden="true" /><span class="tag">バスタオル</span></a>
           <a class="hotspot" style="left:61.8%;top:68.6%;width:16.2%;height:19.9%;z-index:40" href="https://link.amazon/B0hu45qBB" target="_blank" rel="noopener" aria-label="Sumeriyのパジャマの商品ページへ"><img class="cutout" src="picture/pajama.webp" alt="" aria-hidden="true" /><span class="tag">Sumeriyのパジャマ</span></a>
           <a class="hotspot" style="left:65.7%;top:57.7%;width:8.2%;height:12%" href="https://link.amazon/B0cY1E6ZP" target="_blank" rel="noopener" aria-label="いくらの商品ページへ"><img class="cutout" src="picture/ikura.webp" alt="" aria-hidden="true" /><span class="tag">いくら</span></a>
           <a class="hotspot tag-below" style="left:57%;top:66.5%;width:9.4%;height:12.7%;z-index:30" href="https://link.amazon/B0gahMNB1" target="_blank" rel="noopener" aria-label="CIAO ちゅ～るの商品ページへ"><img class="cutout" src="picture/churu.webp" alt="" aria-hidden="true" /><span class="tag">CIAO ちゅ～る</span></a>
@@ -398,6 +406,7 @@
         <nav class="shelf-links" aria-label="店内の品物の一覧">
           <p>絵の中で見つけにくいときは、こちらからどうぞ。</p>
           <ul>
+            <li><a href="https://www.amazon.co.jp/dp/B08JKFH23G?tag=moonback0a-22" target="_blank" rel="noopener">バスタオル</a></li>
             <li><a href="https://www.amazon.co.jp/dp/B0G3WDNGNF?tag=moonback0a-22" target="_blank" rel="noopener">猫ベッド</a></li>
             <li><a href="https://link.amazon/B0c0j1QvK" target="_blank" rel="noopener">富士山の天然水</a></li>
             <li><a href="https://link.amazon/B0gte2iTG" target="_blank" rel="noopener">夜のコーヒー</a></li>
@@ -407,7 +416,6 @@
             <li><a href="https://link.amazon/B0cY1E6ZP" target="_blank" rel="noopener">いくら</a></li>
             <li><a href="https://link.amazon/A09F9rWPj" target="_blank" rel="noopener">BARTHの入浴剤</a></li>
             <li><a href="https://link.amazon/B0hu45qBB" target="_blank" rel="noopener">Sumeriyのパジャマ</a></li>
-            <li><a href="https://link.amazon/B01r1CWR7" target="_blank" rel="noopener">タオル</a></li>
             <li><a href="https://www.amazon.co.jp/dp/B005SKARC8?tag=moonback0a-22" target="_blank" rel="noopener">湯たんぽ</a></li>
             <li><a href="https://www.amazon.co.jp/dp/B0CKWXGZP1?tag=moonback0a-22" target="_blank" rel="noopener">SHIRO ハンド美容液</a></li>
             <li><a href="https://www.amazon.co.jp/dp/B092QRXX4B?tag=moonback0a-22" target="_blank" rel="noopener">LEDランタン</a></li>
@@ -424,6 +432,11 @@
           <a class="room-banner" href="https://room.rakuten.co.jp/tsukiyono_luna" target="_blank" rel="noopener">
             <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 8h14l-1.2 12.2a1.5 1.5 0 0 1-1.5 1.3H7.7a1.5 1.5 0 0 1-1.5-1.3L5 8z"/><path d="M9 10.5V6.5a3 3 0 0 1 6 0v4"/></svg></span>
             <span class="tx"><b>楽天ROOM</b><span>愛用品と、棚ごとのコレクション</span></span>
+            <span class="go" aria-hidden="true">→</span>
+          </a>
+          <a class="row product-card" href="https://www.amazon.co.jp/dp/B08JKFH23G?tag=moonback0a-22" target="_blank" rel="noopener">
+            <span class="thumb" aria-hidden="true"><img src="picture/towel.webp" alt="" /></span>
+            <span class="tx"><b>バスタオル</b><span>Lumimi（Amazonの商品ページ）</span></span>
             <span class="go" aria-hidden="true">→</span>
           </a>
           <ul>
@@ -511,7 +524,7 @@
       </section>
 
       <div class="closing">
-        <img src="picture/closing.webp" alt="三日月の下、ランタンの明かりのそばで丸くなって眠るサバトラ猫ルナの水彩イラスト" loading="lazy" />
+        <img src="picture/img-24.webp" alt="三日月の下、ランタンの明かりのそばで丸くなって眠るサバトラ猫ルナの水彩イラスト" loading="lazy" />
         <p class="mincho">今夜も、いい夜を。</p>
       </div>
 
